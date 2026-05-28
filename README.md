@@ -5,22 +5,35 @@ Retail stores struggle to predict how much of each product will sell across diff
 Dataset
 
 Source: https://www.kaggle.com/code/abbasseifossadat/bigmart-sales-data/input
+
 Size: 8,523 observations, 12 variables
-Target Variable: 
-Item_Outlet_Sales — the sales of a product at a particular store
+
+Target Variable: Item_Outlet_Sales — the sales of a product at a particular store
 
 Variable Description
+
 Item_Identifier: Unique product ID
+
 Item_Weight: Weight of the product
+
 Item_Fat_Content: Whether the product is low fat or regular
+
 Item_Visibility: % of display area allocated to the product
+
 Item_Type: Category of the product
+
 Item_MRP: Maximum Retail Price
+
 Outlet_Identifier: Unique store ID
+
 Outlet_Establishment_Year: Year the store was established
+
 Outlet_Size: Size of the store
+
 Outlet_Location_Type: Type of city the store is in
+
 Outlet_Type: Whether the store is a grocery store or supermarket
+
 Item_Outlet_Sales: Sales of the product (target variable)
 
 Exploratory Data Analysis (EDA)
@@ -36,11 +49,17 @@ Item_Fat_Content: Had inconsistent labels (low fat, LF, reg) which were standard
 Item_MRP showed the strongest positive correlation with Item_Outlet_Sales among all numerical features.
 
 Feature Engineering
+
 Action                                              Reason
+
 Created Outlet_Age from Outlet_Establishment_Year: Age of a store is more meaningful than the raw year
+
 Dropped Item_Identifier:                           Unique product code — no predictive value, would  explode feature space if encoded
+
 Dropped Outlet_Identifier:                         Unique store code — all useful store information is already captured by Outlet_Type, Outlet_Size, and Outlet_Location_Type
+
 Standardized Item_Fat_Content labels:              Inconsistent labels were causing the model to treat the same category as different
+
 Log-transformed Item_Outlet_Sales:                 Target variable was right-skewed; log-transform improves model performance
 
 Data Preprocessing
@@ -53,20 +72,30 @@ Algorithm: XGBoost Regressor
 XGBoost (Extreme Gradient Boosting) was chosen because it handles mixed data types well, is robust to outliers, and consistently performs well on structured/tabular data. It builds an ensemble of decision trees sequentially, where each tree corrects the errors of the previous one.
 
 Metrics
+
 Metric                         Value       Why It Was Used
+
 MAE (Mean Absolute Error)      731.57      Easy to interpret (average error in actual sales units)
+
 RMSE (Root Mean Squared Error) 1045813.29  Penalizes large errors more, useful since sales can vary widely
+
 R² Score                       67.77%      Measures how much variation in sales the model explains
+
 Cross-Validation R²            69.74%      Confirms the model performs consistently across different data splits, not just one test set
 
 MAE and RMSE were calculated on actual sales values (after reversing log-transform) for human interpretability. R² was calculated on log-scale for a more accurate measure of model fit.
 
 Key Findings
 
+
 Item MRP is the strongest predictor of sales — higher-priced items tend to sell more in value terms.
+
 Outlet Type matters significantly — Supermarket Type 1 stores consistently outperform grocery stores in sales.
+
 Older stores tend to have higher sales — established outlets have built a customer base over time.
+
 Item visibility alone is not a strong predictor — just because a product takes up more shelf space doesn't mean it sells more.
+
 Low Fat products outsell Regular products — reflecting a broader consumer shift toward healthier options.
 
 What I Learned
