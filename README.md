@@ -2,7 +2,7 @@
 Problem Statement
 Retail stores struggle to predict how much of each product will sell across different outlets. Accurate sales forecasting helps stores manage inventory better, reduce waste, and improve profitability. This project builds a machine learning model to predict the sales (Item_Outlet_Sales) of products across BigMart stores based on item and outlet characteristics.
 
-Dataset
+### Dataset
 
 Source: https://www.kaggle.com/code/abbasseifossadat/bigmart-sales-data/input
 
@@ -10,7 +10,7 @@ Size: 8,523 observations, 12 variables
 
 Target Variable: Item_Outlet_Sales — the sales of a product at a particular store
 
-Variable Description
+### Variable Description
 
 Item_Identifier: Unique product ID
 
@@ -36,7 +36,7 @@ Outlet_Type: Whether the store is a grocery store or supermarket
 
 Item_Outlet_Sales: Sales of the product (target variable)
 
-Exploratory Data Analysis (EDA)
+### Exploratory Data Analysis (EDA)
 
 Missing Values: Item_Weight had missing values filled using the group mean by Item_Type. Outlet_Size missing values were filled using the mode per Outlet_Type. Item_Visibility had zero values (physically impossible) which were replaced with the group mean by Item_Type.
 
@@ -48,9 +48,9 @@ Item_Fat_Content: Had inconsistent labels (low fat, LF, reg) which were standard
 
 Item_MRP showed the strongest positive correlation with Item_Outlet_Sales among all numerical features.
 
-Feature Engineering
+### Feature Engineering
 
-Action                                              Reason
+Action                        ----                      Reason
 
 Created Outlet_Age from Outlet_Establishment_Year: Age of a store is more meaningful than the raw year
 
@@ -62,16 +62,16 @@ Standardized Item_Fat_Content labels:              Inconsistent labels were caus
 
 Log-transformed Item_Outlet_Sales:                 Target variable was right-skewed; log-transform improves model performance
 
-Data Preprocessing
+### Data Preprocessing
 
 Categorical variables (Item_Fat_Content, Item_Type, Outlet_Size, Outlet_Location_Type, Outlet_Type) were encoded using OneHotEncoding.
 Data was split into 80% training and 20% testing sets.
 
-Modeling
+### Modeling
 Algorithm: XGBoost Regressor
 XGBoost (Extreme Gradient Boosting) was chosen because it handles mixed data types well, is robust to outliers, and consistently performs well on structured/tabular data. It builds an ensemble of decision trees sequentially, where each tree corrects the errors of the previous one.
 
-Metrics
+### Metrics
 
 Metric                         Value       Why It Was Used
 
@@ -85,7 +85,7 @@ Cross-Validation R²            69.74%      Confirms the model performs consiste
 
 MAE and RMSE were calculated on actual sales values (after reversing log-transform) for human interpretability. R² was calculated on log-scale for a more accurate measure of model fit.
 
-Key Findings
+### Key Findings
 
 
 Item MRP is the strongest predictor of sales — higher-priced items tend to sell more in value terms.
@@ -98,7 +98,7 @@ Item visibility alone is not a strong predictor — just because a product takes
 
 Low Fat products outsell Regular products — reflecting a broader consumer shift toward healthier options.
 
-What I Learned
+### What I Learned
 This project was my first hands-on experience using XGBoost for regression, and it taught me several important things:
 
 XGBoost is sensitive to data quality — fixing missing values properly (group mean instead of global mean) and removing outliers made a noticeable difference in R², improving it from 52% to nearly 70%.
